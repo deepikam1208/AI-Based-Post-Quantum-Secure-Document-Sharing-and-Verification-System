@@ -255,28 +255,7 @@ def delete_session(token: str):
     conn.close()
 
 
-def authenticate_user(login_identifier: str, password: str) -> Optional[Dict[str, Any]]:
-    """Authenticates by username OR USN (case-insensitive) against PBKDF2 hash."""
-    if not login_identifier or not password:
-        return None
 
-    clean_id = login_identifier.strip()
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute("""
-        SELECT * FROM users
-        WHERE LOWER(username) = LOWER(?) OR (usn IS NOT NULL AND LOWER(usn) = LOWER(?))
-    """, (clean_id, clean_id))
-    row = cursor.fetchone()
-    conn.close()
-
-    if not row:
-        return None
-
-    user = dict(row)
-    if user["password_hash"] == hash_password(password.strip()):
-        return user
-    return None
 
 
 def get_user_by_username(username: str) -> Optional[Dict[str, Any]]:
@@ -400,3 +379,44 @@ def get_document_full_envelope(file_id: str) -> Optional[Dict[str, Any]]:
 
 
 init_db()
+
+# ----- Added authentication helper -----
+def authenticate_user(username: str, password: str):
+    """
+    Verify a username/password pair against the SQLite users table.
+    Returns a dict representing the user row on success, otherwise ``None``.
+    """
+    # Normalise username for case‑insensitive lookup
+    normalized = username.strip().lower()
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT * FROM users WHERE LOWER(username) = ?",
+        (normalized,)
+    )
+    row = cursor.fetchone()
+    conn.close()
+
+    if not row:
+        return None
+
+    # Verify the stored Argon2 hash
+    try:
+        from argon2 import PasswordHasher
+        ph = PasswordHasher()
+        ph.verify(row["password_hash"], password)
+        # Re‑hash if parameters have been upgraded (optional but recommended)
+        if ph.check_needs_rehash(row["password_hash"]):
+            new_hash = ph.hash(password)
+            conn = get_db_connection()
+            conn.execute(
+                "UPDATE users SET password_hash = ? WHERE id = ?",
+                (new_hash, row["id"])
+            )
+            conn.commit()
+            conn.close()
+        return dict(row)
+    except Exception:
+        # Verification failed (wrong password or corrupted hash)
+        return None

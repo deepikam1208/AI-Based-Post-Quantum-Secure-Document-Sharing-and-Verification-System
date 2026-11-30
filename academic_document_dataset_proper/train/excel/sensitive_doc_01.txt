@@ -1,0 +1,2 @@
+Sensitive data: student grades, personal identifiers, and confidential research results.
+Access restricted to authorized personnel only.

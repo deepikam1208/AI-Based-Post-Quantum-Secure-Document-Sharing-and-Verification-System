@@ -872,58 +872,87 @@
     <!-- ===================================================================== -->
     <div id="landingView" class="view-section active">
       <div class="hero-banner">
-        <h2>Quantum-Resistant Academic Document Exchange & Automated AI Verification</h2>
-        <p>
-          Conventional RSA and ECC cryptosystems are rendered obsolete by Shor's quantum algorithm.
-          This system couples real-time <strong>Scikit-Learn TF-IDF classification</strong> with NIST-standardized
-          <strong>ML-KEM-768</strong> key encapsulation, <strong>AES-256-GCM</strong> bulk encryption, and
-          <strong>ML-DSA-65</strong> digital signing to protect academic records from "Harvest Now, Decrypt Later" adversaries.
-        </p>
-
-        <div class="hero-badges">
-          <div class="hero-badge-item"><span>🤖</span> Automated AI Classification</div>
-          <div class="hero-badge-item"><span>🛡️</span> NIST FIPS 203 (ML-KEM)</div>
-          <div class="hero-badge-item"><span>✍️</span> NIST FIPS 204 (ML-DSA)</div>
-          <div class="hero-badge-item"><span>🔒</span> AES-256-GCM Bulk Cipher</div>
-          <div class="hero-badge-item"><span>🏢</span> Cross-System Multi-Device Sync</div>
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: #ffffff; border: 1px solid var(--vr-dusty-rose); padding: 0.35rem 0.95rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: var(--vr-wine); margin-bottom: 1.2rem;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a;"></span>
+          NIST FIPS 203 &amp; 204 Standardized Security Active
         </div>
 
+        <h2>Quantum-Resistant Academic Document Exchange</h2>
+        <p>
+          Secure, quantum-safe exchange and automated AI verification for academic records.
+        </p>
+
         <div class="hero-cta-group">
-          <button class="btn btn-primary" style="font-size: 1rem; padding: 0.9rem 2rem;" onclick="navigateTo('loginView')">
-            <span>🚀</span> Get Started & Sign In
+          <button class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem 1.8rem;" onclick="navigateTo('loginView')">
+            <span>🚀</span> Go to Login
           </button>
-          <button class="btn btn-secondary" style="font-size: 1rem; padding: 0.9rem 1.8rem;" onclick="navigateTo('publicView')">
+          <button class="btn btn-secondary" style="font-size: 1rem; padding: 0.85rem 1.6rem;" onclick="navigateTo('publicView')">
             <span>🔍</span> Verify a Document
           </button>
-          <button class="btn btn-secondary" style="font-size: 1rem; padding: 0.9rem 1.8rem;" onclick="navigateTo('benchmarksView')">
-            <span>⚡</span> Cryptographic Benchmarks
+          <button class="btn btn-secondary" style="font-size: 1rem; padding: 0.85rem 1.6rem;" onclick="navigateTo('benchmarksView')">
+            <span>⚡</span> Live Benchmarks
           </button>
         </div>
       </div>
 
+      <div style="margin-bottom: 1.2rem;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--vr-wine); margin-bottom: 0.3rem;">Quick Access Portals</h3>
+        <p style="font-size: 0.88rem; color: var(--vr-text-muted);">Choose a role to sign in or verify documents directly.</p>
+      </div>
+
       <div class="grid-3col">
-        <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 0.8rem;">👩‍🏫</div>
-          <h3 style="color: var(--vr-wine); margin-bottom: 0.5rem;">For Teachers & Faculty</h3>
-          <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.6;">
-            Upload any academic document from your computer (PDF, DOCX, TXT, CSV). The machine learning model classifies it automatically (Public, Sensitive, Critical), encapsulates a 256-bit AES key via ML-KEM-768, signs with ML-DSA-65, and securely shares it across the network to target departments.
-          </p>
+        <!-- Card 1: Student -->
+        <div class="card" style="cursor: pointer; transition: all 0.2s ease; border: 1px solid var(--vr-border); display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 1rem;"
+             onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-md)';"
+             onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-sm)';"
+             onclick="selectLoginRole('student'); navigateTo('loginView');">
+          <div>
+            <div style="font-size: 2.2rem; margin-bottom: 0.6rem;">👨‍🎓</div>
+            <h3 style="font-size: 1.15rem; color: var(--vr-wine); margin-bottom: 0.35rem;">Student &amp; Receiver</h3>
+            <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.5; margin-bottom: 1rem;">
+              View encrypted grade sheets, assigned records, and authenticity badges.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between; font-weight: 600;">
+            <span>Student Login</span>
+            <span>→</span>
+          </button>
         </div>
 
-        <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 0.8rem;">👨‍🎓</div>
-          <h3 style="color: var(--vr-wine); margin-bottom: 0.5rem;">For Students & Receivers</h3>
-          <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.6;">
-            Log in from another laptop or mobile phone. Documents shared to your department and semester appear in real time. Authenticity badges show tamper status, and live ML-KEM decapsulation enables clean file decryption and downloading.
-          </p>
+        <!-- Card 2: Teacher -->
+        <div class="card" style="cursor: pointer; transition: all 0.2s ease; border: 1px solid var(--vr-border); display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 1rem;"
+             onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-md)';"
+             onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-sm)';"
+             onclick="selectLoginRole('faculty'); navigateTo('loginView');">
+          <div>
+            <div style="font-size: 2.2rem; margin-bottom: 0.6rem;">👩‍🏫</div>
+            <h3 style="font-size: 1.15rem; color: var(--vr-wine); margin-bottom: 0.35rem;">Faculty &amp; Teacher</h3>
+            <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.5; margin-bottom: 1rem;">
+              Upload academic files with automated AI classification and ML-DSA digital signatures.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between; font-weight: 600;">
+            <span>Faculty Login</span>
+            <span>→</span>
+          </button>
         </div>
 
-        <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 0.8rem;">🏛️</div>
-          <h3 style="color: var(--vr-wine); margin-bottom: 0.5rem;">Public Third-Party Portal</h3>
-          <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.6;">
-            Employers, verification agencies, and partner universities can audit issued diplomas and records from any device without creating an account, verifying digital signatures against NIST FIPS 204 public keys.
-          </p>
+        <!-- Card 3: Public Verification -->
+        <div class="card" style="cursor: pointer; transition: all 0.2s ease; border: 1px solid var(--vr-border); display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 1rem;"
+             onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-md)';"
+             onmouseout="this.style.transform='none'; this.style.boxShadow='var(--shadow-sm)';"
+             onclick="navigateTo('publicView');">
+          <div>
+            <div style="font-size: 2.2rem; margin-bottom: 0.6rem;">🏛️</div>
+            <h3 style="font-size: 1.15rem; color: var(--vr-wine); margin-bottom: 0.35rem;">Public Verification</h3>
+            <p style="font-size: 0.88rem; color: var(--vr-text-muted); line-height: 1.5; margin-bottom: 1rem;">
+              Audit diplomas and documents instantly against NIST FIPS 204 public keys.
+            </p>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between; font-weight: 600;">
+            <span>Verify Document</span>
+            <span>→</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1331,7 +1360,9 @@
           Rigorous side-by-side evaluation of key establishment latency, digital signature time, payload size overhead, and quantum security posture as specified in the project abstract.
         </p>
 
-        <div class="grid-3col">
+        <h2 style="color: var(--vr-wine); margin-bottom: 0.5rem;">Features Overview</h2>
+        <h2 style="color: var(--vr-wine); margin-bottom: 0.5rem;">Features Overview</h2>
+      <div class="grid-3col">
           <div class="metric-box">
             <div class="metric-label">Classical Cryptography</div>
             <div class="metric-value" style="color: #b91c1c;">0-bit</div>

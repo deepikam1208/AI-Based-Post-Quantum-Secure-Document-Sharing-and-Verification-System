@@ -1,0 +1,71 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# AI Agent & Assistant configuration directories
+.agent/
+.agents/
+.gemini/
+.claude/
+.codex/
+.devin/
+.antigravity-ide/
+
+# IDE & Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Database & Runtime artifacts
+storage/system_metadata.sqbpro
+storage/*.db-journal
+storage/*.db-wal
+storage/encrypted/*.enc
+!storage/encrypted/.gitkeep
+
+# Temporary test documents & logs
+1.docx
+2.xlsx
+*.log
+model.pkl
+'
